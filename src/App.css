@@ -1,0 +1,262 @@
+
+/* ==========================================================================
+   1. RESETEO Y ESTILOS BASE (Estética Oscura / Tattoo)
+   ========================================================================== */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  
+  body {
+    background-color: #121212; /* Fondo oscuro principal */
+    color: #f5f5f5; /* Texto claro de lectura */
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  /* Contenedor principal que envuelve toda la App */
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+  }
+  
+  /* ==========================================================================
+     2. NAVBAR (Barra de Navegación Global)
+     ========================================================================== */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #292929;
+    width: 100%;
+  }
+  
+  .navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+  
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+  }
+  
+  .nav-links a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ff4757; /* Rojo tinta neón para destacar */
+  }
+  
+  /* ==========================================================================
+     3. ZONA DE CONTENIDO (Donde se renderizan las páginas)
+     ========================================================================== */
+  .content {
+    flex: 1; /* Empuja el footer hacia abajo */
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Para que el contenido empiece arriba */
+  }
+  
+  .page-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+  
+  /* Textos de las Páginas */
+  .page-container h1, .page-container h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .page-container p {
+    font-size: 1.1rem;
+    color: #cccccc;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+  }
+  
+  /* ==========================================================================
+     4. COMPONENTE: HERO BANNER (Página de Inicio)
+     ========================================================================== */
+  .hero-banner {
+    width: 100%;
+    height: 450px; /* Altura fija para asegurar que se vea */
+    background-color: #1a1a1a; /* Fondo gris oscuro de respaldo si falla la foto */
+    
+    /* Intenta cargar la imagen desde public, con un degradado oscuro encima */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)), 
+                      url('/banner.jpg'); 
+                      
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+  
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    margin-top: 20px;
+  }
+  
+  .tagline {
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: #6d171e !important; /* Rojo característico */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    letter-spacing: 1px;
+  }
+  
+  /* ==========================================================================
+     5. FOOTER (Pie de Página Global)
+     ========================================================================== */
+  .footer {
+    background-color: #0a0a0a;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    color: #666666;
+    border-top: 1px solid #1a1a1a;
+    width: 100%;
+  }
+  
+  /* Animación de entrada para las páginas */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+/* ==========================================
+   DISEÑO PRO DE TARJETAS DE PRODUCTOS
+   ========================================== */
+
+/* El contenedor que envuelve a todas las tarjetas */
+.products-grid {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+  padding: 0 20px;
+}
+
+/* La tarjeta contenedora */
+.product-card {
+  background-color: #1a1a1a;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 16px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: #444; /* Resalta un poquito al pasar el mouse */
+}
+
+/* 📸 El contenedor de la foto (Freno de mano para el Spray) */
+.product-img-container {
+  width: 100%;
+  height: 160px;
+  background-color: #222; /* Fondo oscuro por si la foto tiene transparencias */
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+/* La foto en sí */
+.product-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Achica el spray entero sin recortarlo ni estirarlo */
+  padding: 10px;       /* Margen interno para que no toque los bordes del recuadro */
+}
+
+/* Textos */
+.product-info h3 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.product-info p {
+  font-size: 0.85rem;
+  color: #aaaaaa;
+  line-height: 1.4;
+  margin: 0 0 15px 0;
+  min-height: 40px; /* Evita que descripciones cortas desalineen la tarjeta */
+}
+
+/* Abajo: Precio y Botón alineados fijos */
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #252525;
+}
+
+.price {
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+/* Botón estilizado */
+.buy-btn {
+  background-color: #ffffff;
+  color: #121212;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.buy-btn:hover {
+  background-color: #ff4757; /* Rojo/coral al pasar el mouse para que tire facha */
+  color: #ffffff;
+}
