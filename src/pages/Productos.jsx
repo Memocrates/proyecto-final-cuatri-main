@@ -1,5 +1,5 @@
 // src/pages/Productos.jsx
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 
 function Productos() {
@@ -10,32 +10,20 @@ function Productos() {
 
   // useEffect 1: Simulación de consumo de API / Base de Datos al montar el componente
   useEffect(() => {
-    const mockDatabaseFetch = () => {
-      setTimeout(() => {
-        // Dentro de src/pages/Productos.jsx
-const dbData = [
-  {
-    id: 1,
-    nombre: "Crema Post-Tatuaje InkCare",
-    descripcion: "Crema regeneradora e hidratante con ingredientes naturales.",
-    precio: 15.99,
-    imagen: "/crema.jpg" // 👈 Apunta directo a public/crema.jpg
-  },
-  {
-    id: 2,
-    nombre: "Jabón Neutro Antibacterial",
-    descripcion: "Especial para la limpieza diaria de tatuajes recién hechos.",
-    precio: 8.50,
-    imagen: "/jabon.jpg" // 👈 Apunta directo a public/jabon.jpg
-  },
-  
-];
-        setProductos(dbData);
-        setLoading(false);
-      }, 1200); // Simula 1 segundos de retraso de red
-    };
-
-    mockDatabaseFetch();
+    fetch("http://localhost:3000/Prductos")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Error al obtener los datos");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setProductos(data);
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
   }, []); // Array vacío para que solo se ejecute una vez
 
   return (

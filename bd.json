@@ -1,0 +1,18 @@
+{
+    "Prductos": [
+        {
+            "id": 1,
+            "precio": 15.99,
+            "nombre": "Crema Post-Tatuaje InkCare",
+            "descripcion":"Crema regeneradora e hidratante con ingredientes naturales.",
+            "imagen":"crema.jpg"
+        },
+        {
+            "id": 2,
+            "precio": 8.5,
+            "nombre": "Jabón Neutro Antibacterial",
+            "descripcion":"Especial para la limpieza diaria de tatuajes recién hechos.",
+            "imagen":"jabon.jpg"
+        }
+    ]
+}
