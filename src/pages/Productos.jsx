@@ -10,7 +10,7 @@ function Productos() {
 
   // useEffect 1: Simulación de consumo de API / Base de Datos al montar el componente
   useEffect(() => {
-    fetch("http://localhost:3000/Prductos")
+    fetch("http://localhost:3000/Productos")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Error al obtener los datos");

@@ -15,6 +15,7 @@ function App() {
           <li><Link to="/">Inicio</Link></li>
           <li><Link to="/productos">Productos</Link></li>
           <li><Link to="/soporte">Soporte</Link></li>
+          <li><Link to="/pepito">pepito</Link></li>
         </ul>
       </nav>
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/productos" element={<Productos />} />
           <Route path="/soporte" element={<Soporte />} />
+          <Route path="/pepito" element={<Productos />} />
         </Routes>
       </main>
 
